@@ -1,0 +1,27 @@
+import express from "express";
+import cors from "cors";
+
+import instrumentRoutes from "./routes/instrument.routes";
+import watchlistRoutes from "./routes/watchlist.routes";
+import briefRoutes from "./routes/brief.routes";
+
+const app = express();
+
+app.use(cors({
+  origin: [
+    "http://localhost:5173",
+    process.env.FRONTEND_URL || ""
+  ].filter(Boolean)
+}));
+
+app.use(express.json());
+
+app.get("/", (_req, res) => {
+  res.json({ success: true, message: "Mini Morning Brief API is running" });
+});
+
+app.use("/api/instruments", instrumentRoutes);
+app.use("/api/watchlist", watchlistRoutes);
+app.use("/api/brief", briefRoutes);
+
+export default app;
