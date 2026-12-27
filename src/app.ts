@@ -10,23 +10,33 @@ const app = express();
 // Render/HTTPS proxy ke peeche correct protocol detect karne ke liye
 
 
+const express = require("express");
+const cors = require("cors");
+
+const app = express();
+
 const allowedOrigins = [
   "http://localhost:5173",
   "http://localhost:3000",
+  "https://mini-morning-frontend-pmmo-jvvrjbr8e-ashish28saxena.vercel.app"
 ];
 
 app.use(cors({
-  origin: (origin, callback) => {
-    const isVercel = origin && /^https:\/\/mini-morning-frontend-[a-z0-9-]+-ashish28saxena\.vercel\.app$/.test(origin);
-
-    if (!origin || allowedOrigins.includes(origin) || isVercel) {
+  origin: function (origin, callback) {
+    if (!origin || allowedOrigins.includes(origin)) {
       callback(null, true);
     } else {
-      callback(new Error("CORS blocked: " + origin));
+      callback(new Error("Not allowed by CORS: " + origin));
     }
   },
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"],
   credentials: true
 }));
+
+app.use(express.json());
+
+// Your API routes below
 
 
 
