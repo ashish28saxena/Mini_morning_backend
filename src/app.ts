@@ -7,11 +7,30 @@ import briefRoutes from "./routes/brief.routes";
 
 const app = express();
 
-app.use(cors({
-  origin: process.env.FRONTEND_URL || 'https://mini-morning-frontend-pmmo.vercel.app',
-  methods: ['GET', 'POST', 'OPTIONS'],
-  credentials: false
-}));
+const allowedOrigins = [
+  "http://localhost:3000",
+  "http://localhost:5173",
+  "https://mini-morning-frontend-pmmo-kwwxeo4mm-ashish28saxena.vercel.app",
+];
+
+app.use(
+  cors({
+    origin: function (origin, callback) {
+      // Allow Postman/server-to-server requests without Origin
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+
+      return callback(new Error("Origin not allowed by CORS"));
+    },
+
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+
+    allowedHeaders: ["Content-Type", "Authorization"],
+
+    maxAge: 86400,
+  })
+);
 
 app.use(express.json());
 
