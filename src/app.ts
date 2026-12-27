@@ -33,11 +33,7 @@ app.use(cors({
 
 app.use(express.json());
 
-// Your API routes below
 
-
-
-app.use(express.json());
 
 app.get("/", (_req, res) => {
   res.json({ success: true, message: "Mini Morning Brief API is running" });
