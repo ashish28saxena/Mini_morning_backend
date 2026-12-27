@@ -46,8 +46,13 @@
 
 import app from "./app";
 
-const PORT = Number(process.env.PORT || 5000);
+// Vercel serverless ke liye app export karein
+export default app;
 
-app.listen(PORT, "0.0.0.0", () => {
-  console.log(`Server running on port ${PORT}`);
-});
+// Local development ke liye listen (production mein skip)
+if (process.env.NODE_ENV !== "production") {
+  const PORT = Number(process.env.PORT || 5000);
+  app.listen(PORT, "0.0.0.0", () => {
+    console.log(`Server running on port ${PORT}`);
+  });
+}

@@ -24,4 +24,9 @@ app.use("/api/instruments", instrumentRoutes);
 app.use("/api/watchlist", watchlistRoutes);
 app.use("/api/brief", briefRoutes);
 
+// Optional: 404 handler (sab routes ke baad)
+app.use((_req, res) => {
+  res.status(404).json({ success: false, message: "Not Found" });
+});
+
 export default app;
