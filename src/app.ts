@@ -8,10 +8,10 @@ import briefRoutes from "./routes/brief.routes";
 const app = express();
 
 app.use(cors({
-  origin: process.env.FRONTEND_URL || 'https://mini-morning-frontend-pmmo-kwwxeo4mm-ashish28saxena.vercel.app',
+  origin: process.env.FRONTEND_URL || 'https://mini-morning-frontend-pmmo.vercel.app/',
   methods: ['GET', 'POST', 'OPTIONS'],
   credentials: false
-})); 
+}));
 
 app.use(express.json());
 
