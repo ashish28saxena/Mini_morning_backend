@@ -1,5 +1,4 @@
-import express from "express";
-
+const express = require("express");
 const cors = require("cors");
 import instrumentRoutes from "./routes/instrument.routes";
 import watchlistRoutes from "./routes/watchlist.routes";
@@ -10,10 +9,8 @@ const app = express();
 // Render/HTTPS proxy ke peeche correct protocol detect karne ke liye
 
 
-const express = require("express");
-const cors = require("cors");
 
-const app = express();
+
 
 const allowedOrigins = [
   "http://localhost:5173",
