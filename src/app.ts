@@ -1,3 +1,4 @@
+
 import express from "express";
 import cors from "cors";
 
@@ -13,26 +14,12 @@ const allowedOrigins = [
   "https://mini-morning-frontend-pmmo-jvvrjbr8e-ashish28saxena.vercel.app"
 ];
 
-const corsOptions: cors.CorsOptions = {
-  origin: (origin, callback) => {
-    if (!origin || allowedOrigins.includes(origin)) {
-      callback(null, true);
-    } else {
-      console.error("CORS blocked origin:", origin);
-      callback(null, false);
-    }
-  },
+app.use(cors({
+  origin: allowedOrigins,
   methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
   allowedHeaders: ["Content-Type", "Authorization"],
-  credentials: true,
-  optionsSuccessStatus: 204
-};
-
-// CORS must be before routes
-app.use(cors(corsOptions));
-
-// Handle preflight requests
-app.options(/.*/, cors(corsOptions));
+  credentials: true
+}));
 
 app.use(express.json());
 
